@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reiss Jorge Nicolás — Desarrollador Front-End · UX/UI</title>
+<meta name="description" content="Portfolio y CV de Reiss Jorge Nicolás, Técnico Superior en Desarrollo de Software y estudiante de Diseño Gráfico y Digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3efe6; --paper-2: #ebe5d8; --ink: #141414; --muted: #6a655c;
+    --rule: #141414; --soft-rule: #d6cfbf; --accent: #ff4f1f;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Manrope", "Segoe UI", Arial, sans-serif;
+    --mono: "JetBrains Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12110f; --paper-2: #1b1a17; --ink: #f1ebdf; --muted: #a39c8f;
+      --rule: #f1ebdf; --soft-rule: #34312b; --accent: #ff6a3d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12110f; --paper-2: #1b1a17; --ink: #f1ebdf; --muted: #a39c8f;
+    --rule: #f1ebdf; --soft-rule: #34312b; --accent: #ff6a3d;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: #fff; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 40px; } }
+  .mono { font-family: var(--mono); font-size: 13px; letter-spacing: .3px; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+
+  /* ---------- Navegación ---------- */
+  nav { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  nav .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+  .brand { font-family: var(--serif); font-weight: 700; font-size: 22px; text-decoration: none; margin-right: auto; letter-spacing: -.5px; }
+  .brand em { color: var(--accent); font-style: normal; }
+  nav .links { display: flex; gap: 24px; }
+  nav .links a { text-decoration: none; font-weight: 600; font-size: 15px; position: relative; }
+  nav .links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -3px; height: 2px; background: var(--accent); transition: right .25s; }
+  nav .links a:hover::after { right: 0; }
+  #theme { background: none; border: 1px solid var(--rule); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; font: 500 12px var(--mono); text-transform: uppercase; }
+  @media (max-width: 760px) { nav .links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); }
+  #dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-top { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--soft-rule); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 190px; gap: 48px; align-items: end; padding: 56px 0 48px; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 144;
+    font-size: clamp(64px, 12.5vw, 172px); line-height: .86; letter-spacing: -.045em; margin: 0;
+  }
+  .hero h1 span { display: block; }
+  .hero h1 em { font-style: italic; font-weight: 300; }
+  .hero h1 .dot { color: var(--accent); }
+  figure.portrait { margin: 0; }
+  .portrait-frame { aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; border: 1px solid var(--soft-rule); background: var(--paper-2); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .5s; display: block; }
+  .portrait:hover img { filter: none; }
+  .hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); }
+  .hero-meta > div { padding: 18px 18px 22px 0; }
+  .hero-meta > div + div { padding-left: 18px; border-left: 1px solid var(--soft-rule); }
+  .hero-meta b { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; margin-top: 6px; }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
+    figure.portrait { max-width: 150px; }
+    .hero-meta { grid-template-columns: 1fr; }
+    .hero-meta > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--soft-rule); }
+  }
+
+  /* ---------- Secciones ---------- */
+  section { border-bottom: 1px solid var(--rule); padding: 72px 0; }
+  .sec { display: grid; grid-template-columns: 240px 1fr; gap: 40px; }
+  .sec-label { position: sticky; top: 92px; align-self: start; }
+  .sec-label .num { font-family: var(--serif); font-style: italic; font-size: 56px; line-height: 1; color: var(--accent); display: block; }
+  .sec-label h2 { font: 700 13px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; margin: 10px 0 0; }
+  @media (max-width: 860px) { .sec { grid-template-columns: 1fr; gap: 20px; } .sec-label { position: static; } }
+
+  .statement { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.3vw, 40px); line-height: 1.18; letter-spacing: -.02em; margin: 0 0 28px; }
+  .statement em { color: var(--accent); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; gap: 12px; } }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); margin-top: 40px; }
+  .figures div { padding: 18px 16px 0 0; }
+  .figures b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -.03em; }
+  .figures span { font-size: 14px; color: var(--muted); }
+  @media (max-width: 720px) { .figures { grid-template-columns: 1fr 1fr; row-gap: 20px; } }
+
+  /* Índice de proyectos */
+  .index { list-style: none; margin: 0 0 56px; padding: 0; border-top: 1px solid var(--rule); }
+  .index a {
+    display: grid; grid-template-columns: 56px 46px 1fr auto 32px; align-items: center; align-items: baseline; gap: 12px;
+    padding: 18px 0; border-bottom: 1px solid var(--soft-rule); text-decoration: none; transition: padding .25s, color .25s;
+  }
+  .index a:hover { padding-left: 12px; color: var(--accent); }
+  .index .n { font: 500 13px var(--mono); color: var(--muted); }
+  .index .t { font-family: var(--serif); font-size: clamp(26px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.02em; }
+  .index .y { font: 500 13px var(--mono); color: var(--muted); }
+  .index .arr { font-size: 22px; text-align: right; }
+  @media (max-width: 560px) { .index a { grid-template-columns: 30px 40px 1fr 24px; } .index .tile { width: 38px; height: 38px; } .index .y { display: none; } }
+
+  /* Proyecto */
+  .project { padding: 40px 0; border-top: 1px solid var(--rule); scroll-margin-top: 70px; }
+  .project-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
+  .project h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 4.6vw, 56px); line-height: 1; letter-spacing: -.03em; margin: 0; }
+  .badge { display: inline-block; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 3px 10px; vertical-align: middle; margin-left: 10px; position: relative; top: -8px; }
+  .project .lede { font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.4; color: var(--muted); margin: 14px 0 26px; max-width: 760px; }
+  .project h4 { font: 700 12px var(--mono); letter-spacing: 1.4px; text-transform: uppercase; margin: 0 0 8px; padding-top: 10px; border-top: 1px solid var(--soft-rule); }
+  .project ul { margin: 0 0 22px; padding-left: 18px; }
+  .project li { margin-bottom: 5px; }
+  .project li::marker { color: var(--accent); }
+  .project p { margin: 0 0 22px; }
+  .chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: -8px 0 22px; font: 500 13px var(--mono); }
+  .chain span { border: 1px solid var(--rule); padding: 3px 9px; }
+  .chain i { color: var(--accent); font-style: normal; }
+  .stack { font: 500 13px var(--mono); color: var(--muted); line-height: 1.9; }
+  .stack span::after { content: " / "; color: var(--accent); }
+  .stack span:last-child::after { content: ""; }
+  .project .links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 22px; }
+  .project .links a { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 1px; }
+
+
+  /* Logos de proyectos */
+  .tile {
+    display: inline-grid; place-items: center; flex: none;
+    width: 46px; height: 46px;
+    transition: transform .35s cubic-bezier(.3,1.6,.5,1);
+  }
+  .tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .tile .mono-p { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1; color: var(--accent); }
+  .tile.big { width: 72px; height: 72px; margin-right: 18px; }
+  .tile.big .mono-p { font-size: 44px; }
+  .index a:hover .tile { transform: rotate(-8deg) scale(1.12); }
+  .project h3 { display: flex; align-items: center; flex-wrap: wrap; }
+  .project:hover .tile.big { transform: translateY(-3px) rotate(-4deg); }
+  /* En modo oscuro, un contorno claro muy fino para que no se pierdan las partes negras de los logos */
+  :root[data-theme="dark"] .tile img { filter: drop-shadow(0 0 1px rgba(241,235,223,.55)) drop-shadow(0 0 .5px rgba(241,235,223,.55)); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .tile img { filter: drop-shadow(0 0 1px rgba(241,235,223,.55)) drop-shadow(0 0 .5px rgba(241,235,223,.55)); }
+  }
+  @media (max-width: 560px) { .tile.big { width: 56px; height: 56px; margin-right: 12px; } }
+
+  /* Listas de experiencia y formación */
+  .entry { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--soft-rule); }
+  .entry:first-child { border-top: 1px solid var(--rule); }
+  .entry h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 4px; }
+  .entry .where { color: var(--muted); margin-bottom: 8px; }
+  .entry ul { margin: 0; padding-left: 18px; }
+  .entry li::marker { color: var(--accent); }
+  .entry p { margin: 0; }
+  @media (max-width: 720px) { .entry { grid-template-columns: 1fr; gap: 6px; } }
+
+  details { margin-top: 16px; border-top: 1px solid var(--soft-rule); padding-top: 12px; }
+  summary { cursor: pointer; font: 700 12px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+ "; color: var(--accent); }
+  details[open] summary::before { content: "– "; }
+  .plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 14px; }
+  .plan h5 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 20px; margin: 0 0 6px; }
+  .plan ol { margin: 0; padding-left: 22px; font-size: 15px; }
+  .plan li::marker { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+  @media (max-width: 720px) { .plan { grid-template-columns: 1fr; } }
+
+  /* Habilidades */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); }
+  .skill { padding: 20px 20px 24px 0; border-bottom: 1px solid var(--soft-rule); }
+  .skill h3 { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: 22px; margin: 0 0 8px; }
+  .skill p { margin: 0; color: var(--muted); }
+  @media (max-width: 860px) { .skills { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .skills { grid-template-columns: 1fr; } }
+
+  /* Contacto */
+  footer { padding: 72px 0 40px; }
+  .big { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 11vw, 150px); line-height: .9; letter-spacing: -.045em; margin: 0 0 28px; }
+  .big em { font-style: italic; color: var(--accent); }
+  .mail { font-family: var(--serif); font-size: clamp(22px, 3.4vw, 40px); text-decoration: none; border-bottom: 2px solid var(--accent); word-break: break-all; }
+  .contact { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 18px; }
+  .contact a { text-decoration: none; font-weight: 600; word-break: break-word; }
+  .contact a:hover { color: var(--accent); }
+  .contact .mono { display: block; color: var(--muted); margin-bottom: 4px; }
+  @media (max-width: 760px) { .contact { grid-template-columns: 1fr 1fr; } }
+  .colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 56px; color: var(--muted); }
+  .btn-cv { display: inline-block; margin-top: 28px; padding: 12px 22px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; border-radius: 999px; transition: background .2s; }
+  .btn-cv:hover { background: var(--accent); color: #fff; }
+
+  /* Aparición al hacer scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">N.R<em>.</em></a>
+    <div class="links">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <button id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-top mono">
+      <span>Portfolio — CV</span>
+      <span class="muted">Juan José Castelli, Chaco · AR</span>
+    </div>
+    <div class="hero-grid">
+      <h1><span>Reiss</span><span>Jorge</span><span><em>Nicolás</em><span class="dot" style="display:inline">.</span></span></h1>
+      <figure class="portrait">
+        <div class="portrait-frame"><img src="foto-perfil.jpg" alt="Foto de Reiss Jorge Nicolás"></div>
+      </figure>
+    </div>
+    <div class="hero-meta">
+      <div><span class="mono muted">Rol</span><b>Desarrollador Front-End · UX/UI</b></div>
+      <div><span class="mono muted">Formación</span><b>Técnico Superior en Desarrollo de Software</b></div>
+      <div><span class="mono muted">Además</span><b>Estudiante de Diseño Gráfico y Digital</b></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap sec">
+    <div class="sec-label"><span class="num">01</span><h2>Sobre mí</h2></div>
+    <div class="reveal">
+      <p class="statement">Mi base es el desarrollo de software; el diseño gráfico es mi segundo idioma. Me interesa la parte del producto que <em>conecta con las personas</em>: que una interfaz se entienda, se vea bien y funcione donde se usa de verdad.</p>
+      <div class="cols">
+        <p class="muted" style="margin:0">Hago interfaces claras y pensadas para quien las usa: empiezo por la entrevista con el usuario y termino en el despliegue. Me recibo de Técnico Superior en Desarrollo de Software en diciembre de 2026.</p>
+        <p class="muted" style="margin:0">Trabajo con calma, me exijo mejorar lo que hago y soy transparente con el equipo y con el cliente. Me gusta dejar el trabajo trazable: commits, pull requests, issues y el porqué de cada decisión.</p>
+      </div>
+      <div class="figures">
+        <div><b>1899</b><span>horas de formación en software</span></div>
+        <div><b>26</b><span>materias en 3 años</span></div>
+        <div><b>3</b><span>prácticas profesionalizantes</span></div>
+        <div><b>500+</b><span>commits en el proyecto final</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="num">02</span><h2>Proyectos</h2></div>
+    <div>
+      <ol class="index reveal" id="indice">
+        <li><a href="#p-beetracking"><span class="n">01</span><span class="tile"><img src="logos/beetracking.png" alt=""></span><span class="t">BeeTracking</span><span class="y">2026</span><span class="arr">↘</span></a></li>
+        <li><a href="#p-ramirez"><span class="n">02</span><span class="tile"><img src="logos/estudio-ramirez.png" alt=""></span><span class="t">Estudio Jurídico Ramírez</span><span class="y">2026</span><span class="arr">↘</span></a></li>
+        <li><a href="#p-woodbird"><span class="n">03</span><span class="tile"><img src="logos/woodbird.png" alt=""></span><span class="t">Woodbird</span><span class="y">2026</span><span class="arr">↘</span></a></li>
+        <li><a href="#p-planificar"><span class="n">04</span><span class="tile"><span class="mono-p">P</span></span><span class="t">Planificar</span><span class="y">PP III</span><span class="arr">↘</span></a></li>
+      </ol>
+
+      <article class="project reveal" id="p-beetracking">
+        <div class="project-head">
+          <h3><span class="tile big"><img src="logos/beetracking.png" alt=""></span>BeeTracking<span class="badge">Proyecto final</span></h3>
+          <span class="mono muted">01 · 2026 · Equipo de 2</span>
+        </div>
+        <p class="lede">Registro y trazabilidad de cosechas de miel para una asociación apícola de Juan José Castelli, Chaco.</p>
+        <div class="cols">
+          <div>
+            <h4>El problema</h4>
+            <p>La sala de extracción de la asociación necesitaba llevar un registro ordenado de las cosechas de sus socios: qué se extrae, de quién y de dónde viene cada lote. Sin ese registro, seguir el recorrido de la miel hasta su origen era lento y dependía de anotaciones manuales.</p>
+            <h4>La solución</h4>
+            <p>Una app web instalable (PWA) en la que cada socio carga sus cosechas desde el celular, en el campo, y la comisión rastrea cualquier tambor hasta su origen:</p>
+            <div class="chain"><span>Tambor</span><i>→</i><span>Lote</span><i>→</i><span>Cosecha</span><i>→</i><span>Apiario</span><i>→</i><span>Productor</span></div>
+          </div>
+          <div>
+            <h4>Mi parte</h4>
+            <ul>
+              <li>Módulo de socios, apiarios y acceso, con el ciclo completo: análisis, backend, frontend, pruebas y documentación.</li>
+              <li>Login con tokens (Sanctum) y permisos por rol verificados en el servidor: cada socio ve solo lo suyo.</li>
+              <li>Registro de apiarios con geolocalización del celular y mapas (Leaflet).</li>
+              <li>Layout y navegación según el rol.</li>
+              <li>Integración continua con GitHub Actions y despliegue con Docker.</li>
+            </ul>
+            <h4>Proceso</h4>
+            <ul>
+              <li>Dos entrevistas de campo: con la Tecnicatura en Tecnología de los Alimentos y con un apicultor de la asociación.</li>
+              <li>6 sprints, requerimientos RF/RNF, modelo de datos, diseño de API, pruebas y manual de usuario.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="stack"><span>React 19</span><span>Vite</span><span>Tailwind CSS</span><span>PWA</span><span>Leaflet</span><span>Escaneo QR</span><span>Laravel 12</span><span>Sanctum</span><span>MySQL</span><span>Docker</span><span>GitHub Actions</span><span>PHPUnit</span><span>Vitest</span></div>
+      </article>
+
+      <article class="project reveal" id="p-ramirez">
+        <div class="project-head">
+          <h3><span class="tile big"><img src="logos/estudio-ramirez.png" alt=""></span>Estudio Jurídico Ramírez<span class="badge">Cliente real</span></h3>
+          <span class="mono muted">02 · feb.–oct. 2026 · Freelance</span>
+        </div>
+        <p class="lede">Llevé a lo digital la identidad que el estudio ya tenía: vectoricé su logo, armé las piezas para redes sociales y la trasladé a un sitio web.</p>
+        <div class="cols">
+          <div>
+            <h4>Diseño</h4>
+            <ul>
+              <li>Digitalización y vectorización del logo original del estudio (no es de mi autoría).</li>
+              <li>Adaptaciones del logo para cada red social.</li>
+              <li>Grilla y prototipos de posts para Instagram, más historias.</li>
+              <li>Portada y perfil de Facebook.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Desarrollo</h4>
+            <ul>
+              <li>Sitio institucional que traslada a la web la identidad visual del estudio: logo, colores y tono.</li>
+              <li>Secciones de inicio, servicios, perfil profesional y contacto.</li>
+              <li>Componentes reutilizables (navbar, footer y tarjetas de servicio) y ruteo entre vistas.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="stack"><span>Vue 3</span><span>TypeScript</span><span>Vuetify</span><span>Vue Router</span><span>Vite</span><span>Illustrator</span><span>Photoshop</span></div>
+        <div class="links">
+          <a href="https://estudiojuridicoramirezok.com.ar/" target="_blank" rel="noopener">Ver sitio en línea ↗</a>
+        </div>
+      </article>
+
+      <article class="project reveal" id="p-woodbird">
+        <div class="project-head">
+          <h3><span class="tile big"><img src="logos/woodbird.png" alt=""></span>Woodbird</h3>
+          <span class="mono muted">03 · 2026 · Project Manager y desarrollador</span>
+        </div>
+        <p class="lede">Tienda online de demostración de aves decorativas inspiradas en el tallado en maderas nativas del Chaco. Las piezas son diseños ficticios generados con IA.</p>
+        <div class="cols">
+          <div>
+            <h4>Desarrollo</h4>
+            <ul>
+              <li>Catálogo cargado con Fetch desde JSON, carrito y checkout, en módulos ES.</li>
+              <li>HTML5 semántico y diseño responsive, con pruebas de usabilidad automatizadas (Node + Chrome).</li>
+              <li>Política de privacidad (Ley 25.326) y términos y condiciones (Ley 24.240).</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Gestión</h4>
+            <ul>
+              <li>Acta de constitución, EDT/WBS y tablero Kanban en Trello.</li>
+              <li>Matriz de riesgos, panel de KPIs, plan de casos de prueba y registro de cambios.</li>
+              <li>Lienzo de modelo de negocio, declaración de triple impacto y de uso ético de IA.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="stack"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Fetch API</span><span>GitHub Pages</span><span>Trello</span></div>
+        <div class="links">
+          <a href="https://nicorsss.github.io/Woodbird/" target="_blank" rel="noopener">Ver sitio ↗</a>
+          <a href="https://github.com/nicorsss/Woodbird" target="_blank" rel="noopener">Repositorio ↗</a>
+        </div>
+      </article>
+
+      <article class="project reveal" id="p-planificar">
+        <div class="project-head">
+          <h3><span class="tile big"><span class="mono-p">P</span></span>Planificar</h3>
+          <span class="mono muted">04 · PP III (Parte A) · Todo el curso</span>
+        </div>
+        <p class="lede">Sistema institucional para escuelas públicas, desarrollado durante aproximadamente un año en conjunto con los compañeros del curso.</p>
+        <ul>
+          <li>Desarrollo colaborativo con todo el curso sobre un mismo producto.</li>
+          <li>Fue la base técnica (Laravel) que después usamos en BeeTracking.</li>
+        </ul>
+        <div class="stack"><span>Laravel</span><span>PHP</span><span>MySQL</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="num">03</span><h2>Experiencia</h2></div>
+    <div class="reveal">
+      <div class="entry">
+        <div class="mono muted">Feb. 2026 — Oct. 2026</div>
+        <div>
+          <h3>Diseñador y desarrollador web freelance</h3>
+          <div class="where">Estudio Jurídico Ramírez · Juan José Castelli, Chaco · <a href="https://estudiojuridicoramirezok.com.ar/" target="_blank" rel="noopener">estudiojuridicoramirezok.com.ar ↗</a></div>
+          <ul>
+            <li>Digitalización y vectorización del logo existente del estudio.</li>
+            <li>Contenido gráfico para Instagram y Facebook.</li>
+            <li>Diseño y desarrollo del sitio web en Vue 3, trasladando a la web la identidad que el estudio ya tenía.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formacion">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="num">04</span><h2>Formación</h2></div>
+    <div class="reveal">
+      <div class="entry">
+        <div class="mono muted">2024 — Dic. 2026</div>
+        <div>
+          <h3>Técnico Superior en Desarrollo de Software</h3>
+          <div class="where">Instituto de Educación Superior «René Favaloro» · Chaco · Cohorte única · Plan aprobado por Res. 4580/22</div>
+          <p>Carrera de 3 años, con 1899 horas reloj y 26 espacios curriculares, más 3 prácticas profesionalizantes basadas en proyectos reales. Los últimos finales son en diciembre de 2026.</p>
+          <details>
+            <summary>Plan de estudios completo</summary>
+            <div class="plan">
+              <div>
+                <h5>Primer año</h5>
+                <ol>
+                  <li>Inglés</li><li>Estructura de las Organizaciones</li><li>Técnicas de Comunicación</li>
+                  <li>Tecnología de la Información</li><li>Matemática Aplicada</li><li>Base de Datos I</li>
+                  <li>Programación I: Algoritmos y Estructura de Datos</li><li>Arquitectura de Computadoras</li>
+                  <li>Práctica Profesionalizante I</li>
+                </ol>
+              </div>
+              <div>
+                <h5>Segundo año</h5>
+                <ol start="10">
+                  <li>Inglés Técnico</li><li>Fundamentos de Ingeniería de Software I</li><li>Sistemas Operativos y Redes</li>
+                  <li>Base de Datos II</li><li>Programación II: Interfaz Hombre-Máquina (HMI)</li><li>Ética Profesional</li>
+                  <li>Probabilidad y Estadística</li><li>Desarrollo de Aplicaciones Móviles</li><li>Práctica Profesionalizante II</li>
+                </ol>
+              </div>
+              <div>
+                <h5>Tercer año</h5>
+                <ol start="19">
+                  <li>Testing de Software</li><li>Legislación Informática</li><li>Dirección y Gestión de Proyectos Informáticos</li>
+                  <li>Programación III: Programación Orientada a Objetos</li><li>Fundamentos de Ingeniería de Software II</li>
+                  <li>Desarrollo de Sitios Web</li><li>El Emprendedor Digital y el Contexto</li><li>Práctica Profesionalizante III</li>
+                </ol>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="mono muted">En curso · 2.º de 3</div>
+        <div>
+          <h3>Técnico Superior en Diseño Gráfico y Digital</h3>
+          <div class="where">Instituto de Educación Superior «René Favaloro» · Chaco</div>
+          <p>Fundamentos del diseño, tipografía, morfología, ilustración, fotografía, computación gráfica, identidad de marca y comunicación visual. El plan de 3.er año suma Diseño Digital, Desarrollo Front-End, Animación Digital y Marketing Digital.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="mono muted">2017</div>
+        <div>
+          <h3>Reparación de celulares</h3>
+          <div class="where">Instituto de Nivel Superior Nordeste · 140 h</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="habilidades">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="num">05</span><h2>Habilidades</h2></div>
+    <div class="skills reveal">
+      <div class="skill"><h3>Front-end</h3><p>HTML5, CSS3, JavaScript, TypeScript, React, Vue 3, Tailwind CSS, Vuetify, Vite</p></div>
+      <div class="skill"><h3>UX / UI</h3><p>Wireframes, diseño responsive, accesibilidad, entrevistas a usuarios, pruebas de usabilidad</p></div>
+      <div class="skill"><h3>Diseño gráfico</h3><p>Illustrator, Photoshop, InDesign, Canva, edición de video, identidad de marca</p></div>
+      <div class="skill"><h3>Back-end y datos</h3><p>PHP, Laravel, APIs REST, MySQL</p></div>
+      <div class="skill"><h3>Herramientas</h3><p>Git, GitHub, GitHub Actions, Docker, Postman, Vitest, PHPUnit</p></div>
+      <div class="skill"><h3>Gestión e idiomas</h3><p>Scrum, Kanban, Trello · Español nativo, inglés básico</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <p class="mono muted">06 — Contacto</p>
+    <p class="big">Hablemos<em>.</em></p>
+    <a class="mail" href="mailto:nicoreisnl@gmail.com">nicoreisnl@gmail.com</a>
+    <p class="muted" style="max-width:560px;margin:20px 0 0">Busco sumarme a un equipo como desarrollador front-end o UX/UI. Escribime por cualquiera de estos medios.</p>
+    <a class="btn-cv" href="CV-Reiss-Jorge-Nicolas.pdf" download>Descargar CV en PDF ↓</a>
+    <div class="contact">
+      <div><span class="mono">Teléfono</span><a href="tel:+543644639280">3644-639280</a></div>
+      <div><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/nicolás-reiss-38b844352" target="_blank" rel="noopener">nicolás-reiss ↗</a></div>
+      <div><span class="mono">GitHub</span><a href="https://github.com/nicorsss" target="_blank" rel="noopener">nicorsss ↗</a></div>
+      <div><span class="mono">Ubicación</span>Juan José Castelli, Chaco</div>
+    </div>
+    <div class="colophon mono"><span>© 2026 Reiss Jorge Nicolás</span><span>Diseñado y programado por mí · Fraunces + Manrope</span></div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Tema claro / oscuro ---------- */
+(function () {
+  var root = document.documentElement, key = 'tema-cv';
+  try { var t = localStorage.getItem(key); if (t) root.setAttribute('data-theme', t); } catch (e) {}
+  document.getElementById('theme').addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+})();
+
+/* ---------- Aparición de secciones al hacer scroll ---------- */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+
+
+/* ---------- Grilla de puntos: trama tenue que reacciona al cursor ---------- */
+(function () {
+  var canvas = document.getElementById('dots');
+  var hero = canvas.parentElement;
+  var ctx = canvas.getContext('2d');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var GAP = 26, RADIUS = 150, BASE = 1.1, GROW = 3.2, PUSH = 7;
+  var W = 0, H = 0, dots = [];
+  var ptr = { x: -9999, y: -9999 }, ease = { x: -9999, y: -9999 }, inside = false;
+  var power = 0, start = performance.now(), introMs = 1600, frame = null, visible = true;
+  var ink, accent;
+
+  function readColors() {
+    var cs = getComputedStyle(document.documentElement);
+    ink = hexToRgb(cs.getPropertyValue('--ink').trim() || '#141414');
+    accent = hexToRgb(cs.getPropertyValue('--accent').trim() || '#ff4f1f');
+  }
+  function hexToRgb(h) {
+    h = h.replace('#', '');
+    if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+    var n = parseInt(h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function mix(a, b, t) { return Math.round(a + (b - a) * t); }
+
+  function resize() {
+    var r = hero.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dots = [];
+    var ox = (W % GAP) / 2 + GAP / 2, oy = (H % GAP) / 2 + GAP / 2;
+    for (var y = oy; y < H; y += GAP) for (var x = ox; x < W; x += GAP) dots.push(x, y);
+    request();
+  }
+
+  function draw(now) {
+    frame = null;
+    var t = now - start;
+    // El cursor "arrastra" suavemente el foco de la lupa
+    ease.x += (ptr.x - ease.x) * 0.18;
+    ease.y += (ptr.y - ease.y) * 0.18;
+    power += ((inside ? 1 : 0) - power) * 0.1;
+    // Onda de entrada: un anillo que se expande desde el centro una sola vez
+    var intro = !reduce && t < introMs;
+    var ringR = (t / introMs) * Math.hypot(W, H) * 0.65, ringW = 110;
+    var cx = W * 0.5, cy = H * 0.5;
+
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < dots.length; i += 2) {
+      var x = dots[i], y = dots[i + 1];
+      var k = 0, dx = 0, dy = 0;
+      if (power > 0.01) {
+        dx = x - ease.x; dy = y - ease.y;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d < RADIUS) {
+          var s = 1 - d / RADIUS; s = s * s * (3 - 2 * s);
+          k = s * power;
+          if (d > 0.001) { x += dx / d * k * PUSH; y += dy / d * k * PUSH; }
+        }
+      }
+      if (intro) {
+        var dr = Math.abs(Math.hypot(dots[i] - cx, dots[i + 1] - cy) - ringR);
+        if (dr < ringW) { var w = 1 - dr / ringW; k = Math.max(k, w * w * 0.8 * (1 - t / introMs)); }
+      }
+      var r = BASE + k * GROW;
+      var c = k > 0 ? [mix(ink[0], accent[0], k), mix(ink[1], accent[1], k), mix(ink[2], accent[2], k)] : ink;
+      ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (0.16 + k * 0.74) + ')';
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+    }
+    // Sigue animando solo mientras haya algo moviéndose
+    var settling = Math.abs(ptr.x - ease.x) + Math.abs(ptr.y - ease.y) > 0.5 || Math.abs((inside ? 1 : 0) - power) > 0.01;
+    if (visible && (intro || settling)) request();
+  }
+  function request() { if (!frame) frame = requestAnimationFrame(draw); }
+
+  function move(e) {
+    var r = hero.getBoundingClientRect();
+    var p = e.touches ? e.touches[0] : e;
+    ptr.x = p.clientX - r.left; ptr.y = p.clientY - r.top;
+    if (!inside) { ease.x = ptr.x; ease.y = ptr.y; }
+    inside = true; request();
+  }
+  hero.addEventListener('pointermove', move);
+  hero.addEventListener('touchmove', move, { passive: true });
+  hero.addEventListener('pointerleave', function () { inside = false; request(); });
+  hero.addEventListener('touchend', function () { inside = false; request(); });
+  window.addEventListener('resize', resize);
+  new MutationObserver(function () { readColors(); request(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { readColors(); request(); });
+  new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) request(); }).observe(hero);
+
+  readColors();
+  resize();
+})();
+</script>
+</body>
+</html>
