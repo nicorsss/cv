@@ -139,6 +139,7 @@
     transition: transform .35s cubic-bezier(.3,1.6,.5,1);
   }
   .tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .wordmark { display: block; width: min(440px, 100%); height: auto; border-radius: 10px; margin: -4px 0 24px; }
   .tile .mono-p { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1; color: var(--accent); }
   .tile.big { width: 72px; height: 72px; margin-right: 18px; position: relative; top: 5px; }
   .tile.big .mono-p { font-size: 44px; }
@@ -277,7 +278,7 @@
         <li><a href="#p-beetracking"><span class="n">01</span><span class="tile"><img src="logos/beetracking.png" alt=""></span><span class="t">BeeTracking</span><span class="y">2026</span><span class="arr">↘</span></a></li>
         <li><a href="#p-ramirez"><span class="n">02</span><span class="tile"><img src="logos/estudio-ramirez.png" alt=""></span><span class="t">Estudio Jurídico Ramírez</span><span class="y">2026</span><span class="arr">↘</span></a></li>
         <li><a href="#p-woodbird"><span class="n">03</span><span class="tile"><img src="logos/woodbird.png" alt=""></span><span class="t">Woodbird</span><span class="y">2026</span><span class="arr">↘</span></a></li>
-        <li><a href="#p-planificar"><span class="n">04</span><span class="tile"><span class="mono-p">P</span></span><span class="t">Planificar</span><span class="y">PP III</span><span class="arr">↘</span></a></li>
+        <li><a href="#p-planificar"><span class="n">04</span><span class="tile"><img src="logos/planificar.png" alt=""></span><span class="t">Planificar</span><span class="y">PP III</span><span class="arr">↘</span></a></li>
       </ol>
 
       <article class="project reveal" id="p-beetracking">
@@ -377,10 +378,11 @@
 
       <article class="project reveal" id="p-planificar">
         <div class="project-head">
-          <h3><span class="tile big"><span class="mono-p">P</span></span>Planificar<span class="badge">Institucional · alcance real</span></h3>
+          <h3><span class="tile big"><img src="logos/planificar.png" alt=""></span>Planificar<span class="badge">Institucional · alcance real</span></h3>
           <span class="mono muted">04 · PP III (Parte A) · Todo el curso</span>
         </div>
         <p class="lede">Proyecto institucional con alcance real: un sistema para escuelas públicas, desarrollado durante aproximadamente un año junto con los compañeros del curso. Se espera que el año próximo empiece a funcionar y lo usen las escuelas.</p>
+        <img class="wordmark" src="logos/planificar-logo.png" alt="Logo de planific.ar — Planificación Docente Argentina">
         <ul>
           <li>Desarrollo colaborativo con todo el curso sobre un mismo producto.</li>
           <li>Fue la base técnica (Laravel) que después usamos en BeeTracking.</li>
