@@ -175,6 +175,7 @@
   .plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 14px; }
   .plan h5 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 20px; margin: 0 0 6px; }
   .plan ol { margin: 0; padding-left: 22px; font-size: 15px; }
+  .plan .pending { font: 500 11px var(--mono); font-style: normal; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-left: 6px; }
   .plan li::marker { color: var(--muted); font-family: var(--mono); font-size: 12px; }
   @media (max-width: 720px) { .plan { grid-template-columns: 1fr; } }
 
@@ -456,8 +457,37 @@
         <div class="mono muted">En curso · 2.º de 3</div>
         <div>
           <h3>Técnico Superior en Diseño Gráfico y Digital</h3>
-          <div class="where">Instituto de Educación Superior «René Favaloro» · Chaco</div>
-          <p>Fundamentos del diseño, tipografía, morfología, ilustración, fotografía, computación gráfica, identidad de marca y comunicación visual. El plan de 3.er año suma Diseño Digital, Desarrollo Front-End, Animación Digital y Marketing Digital.</p>
+          <div class="where">Instituto de Educación Superior «René Favaloro» · Chaco · Plan aprobado por Res. 1544</div>
+          <p>Carrera de 3 años, con 1813 horas reloj y 27 espacios curriculares. Estoy terminando el segundo año. El tercero suma Diseño Digital, Desarrollo Front-End, Animación Digital y Marketing Digital.</p>
+          <details>
+            <summary>Plan de estudios completo</summary>
+            <div class="plan">
+              <div>
+                <h5>Primer año</h5>
+                <ol>
+                  <li>Comunicación I</li><li>Inglés Técnico I</li><li>Sistemas de Representación</li>
+                  <li>Fundamentos del Diseño de Comunicación Visual</li><li>Historia del Diseño de Comunicación Visual</li>
+                  <li>Diseño Gráfico</li><li>Computación Gráfica I</li><li>Práctica Profesionalizante I</li>
+                </ol>
+              </div>
+              <div>
+                <h5>Segundo año</h5>
+                <ol start="9">
+                  <li>Comunicación Social y Mediación Tecnológica</li><li>Morfología</li><li>Inglés Técnico II</li>
+                  <li>Ilustración</li><li>Diseño Gráfico y Digital</li><li>Tipografía</li><li>Computación Gráfica II</li>
+                  <li>Medios de Expresión I</li><li>Fotografía</li><li>Práctica Profesionalizante II</li>
+                </ol>
+              </div>
+              <div>
+                <h5>Tercer año <span class="pending">por cursar</span></h5>
+                <ol start="19">
+                  <li>Ética y Legislación Profesional</li><li>Inglés Técnico III</li><li>Habilidades Emprendedoras</li>
+                  <li>Marketing y Comunicación Digital</li><li>Diseño Digital</li><li>Desarrollo Front-End</li>
+                  <li>Medios de Expresión II</li><li>Animación Digital</li><li>Práctica Profesionalizante III</li>
+                </ol>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
       <div class="entry">
